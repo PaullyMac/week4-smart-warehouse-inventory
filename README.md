@@ -333,7 +333,7 @@ print(f"✅ Mock CSV created with {ROWS} rows → {out_path}")
 
 ### 7. README Guide and GitHub Repository
 
-This comprehensive documentation serves as the complete guide for the smart warehouse system.
+This documentation serves as the complete guide for the smart warehouse system.
 
 ## Quick Start Guide
 
