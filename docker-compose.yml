@@ -5,9 +5,9 @@ services:
   db:
     image: postgres:17
     environment:
-      POSTGRES_DB: warehouse
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: pass
+      POSTGRES_DB: ${POSTGRES_DB:-warehouse}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in your environment}
     volumes:
       - ./db/init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
       - ./db/data:/data            # mock CSV will land here
@@ -18,9 +18,9 @@ services:
     build: ./backend
     environment:
       DB_HOST: db
-      DB_NAME: warehouse
-      DB_USER: postgres
-      DB_PASSWORD: pass
+      DB_NAME: ${POSTGRES_DB:-warehouse}
+      DB_USER: ${POSTGRES_USER:-postgres}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in your environment}
     depends_on: [ db ]
     ports: ["5001:5001"]
 
